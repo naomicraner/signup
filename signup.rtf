@@ -1,0 +1,593 @@
+{\rtf1\ansi\ansicpg1252\cocoartf2868
+\cocoatextscaling0\cocoaplatform0{\fonttbl\f0\froman\fcharset0 Times-Roman;}
+{\colortbl;\red255\green255\blue255;\red0\green0\blue0;}
+{\*\expandedcolortbl;;\cssrgb\c0\c0\c0;}
+\margl1440\margr1440\vieww11520\viewh8400\viewkind0
+\deftab720
+\pard\pardeftab720\partightenfactor0
+
+\f0\fs24 \cf0 \expnd0\expndtw0\kerning0
+\outl0\strokewidth0 \strokec2 <!DOCTYPE html>\
+<html lang="en">\
+<head>\
+  <meta charset="UTF-8" />\
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />\
+  <title>Stay in the Loop</title>\
+  <style>\
+    * \{ box-sizing: border-box; margin: 0; padding: 0; \}\
+\
+    body \{\
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;\
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);\
+      min-height: 100vh;\
+      display: flex;\
+      align-items: center;\
+      justify-content: center;\
+      padding: 20px;\
+    \}\
+\
+    .card \{\
+      background: #fff;\
+      border-radius: 20px;\
+      padding: 40px 36px;\
+      max-width: 480px;\
+      width: 100%;\
+      box-shadow: 0 25px 60px rgba(0,0,0,0.35);\
+      position: relative;\
+      overflow: hidden;\
+    \}\
+\
+    .card::before \{\
+      content: '';\
+      position: absolute;\
+      top: 0; left: 0; right: 0;\
+      height: 5px;\
+      background: linear-gradient(90deg, #e94560, #f5a623, #0f3460);\
+    \}\
+\
+    .step \{ display: none; animation: fadeIn 0.35s ease; \}\
+    .step.active \{ display: block; \}\
+\
+    @keyframes fadeIn \{\
+      from \{ opacity: 0; transform: translateY(12px); \}\
+      to   \{ opacity: 1; transform: translateY(0); \}\
+    \}\
+\
+    .progress-bar \{\
+      display: flex;\
+      gap: 6px;\
+      margin-bottom: 28px;\
+    \}\
+    .progress-dot \{\
+      height: 5px;\
+      flex: 1;\
+      border-radius: 10px;\
+      background: #e8e8e8;\
+      transition: background 0.4s;\
+    \}\
+    .progress-dot.active \{ background: #e94560; \}\
+\
+    h1 \{\
+      font-size: 1.65rem;\
+      font-weight: 700;\
+      color: #1a1a2e;\
+      margin-bottom: 8px;\
+      line-height: 1.25;\
+    \}\
+    .subtitle \{\
+      font-size: 0.95rem;\
+      color: #666;\
+      margin-bottom: 28px;\
+      line-height: 1.5;\
+    \}\
+\
+    label.field-label \{\
+      display: block;\
+      font-size: 0.85rem;\
+      font-weight: 600;\
+      color: #444;\
+      margin-bottom: 6px;\
+      margin-top: 18px;\
+    \}\
+    label.field-label:first-of-type \{ margin-top: 0; \}\
+\
+    input[type="text"],\
+    input[type="email"] \{\
+      width: 100%;\
+      padding: 12px 14px;\
+      border: 1.5px solid #ddd;\
+      border-radius: 10px;\
+      font-size: 0.95rem;\
+      color: #1a1a2e;\
+      transition: border-color 0.2s, box-shadow 0.2s;\
+      outline: none;\
+    \}\
+    input[type="text"]:focus,\
+    input[type="email"]:focus \{\
+      border-color: #e94560;\
+      box-shadow: 0 0 0 3px rgba(233,69,96,0.12);\
+    \}\
+\
+    /* Checkbox cards */\
+    .checkbox-group \{ display: flex; flex-direction: column; gap: 14px; margin-bottom: 28px; \}\
+    .checkbox-card \{\
+      display: flex;\
+      align-items: flex-start;\
+      gap: 14px;\
+      padding: 16px 18px;\
+      border: 2px solid #e8e8e8;\
+      border-radius: 12px;\
+      cursor: pointer;\
+      transition: border-color 0.2s, background 0.2s;\
+      user-select: none;\
+    \}\
+    .checkbox-card:hover \{ border-color: #e94560; background: #fff5f7; \}\
+    .checkbox-card.selected \{ border-color: #e94560; background: #fff0f3; \}\
+    .checkbox-card input[type="checkbox"] \{ display: none; \}\
+    .check-icon \{\
+      width: 22px; height: 22px; min-width: 22px;\
+      border: 2px solid #ccc;\
+      border-radius: 6px;\
+      display: flex; align-items: center; justify-content: center;\
+      transition: all 0.2s;\
+      margin-top: 1px;\
+    \}\
+    .checkbox-card.selected .check-icon \{\
+      background: #e94560;\
+      border-color: #e94560;\
+    \}\
+    .check-icon svg \{ display: none; \}\
+    .checkbox-card.selected .check-icon svg \{ display: block; \}\
+    .check-text strong \{ display: block; font-size: 0.97rem; color: #1a1a2e; \}\
+    .check-text span \{ font-size: 0.83rem; color: #888; \}\
+\
+    /* Yes/No buttons */\
+    .yn-group \{ display: flex; gap: 14px; margin-bottom: 28px; \}\
+    .yn-btn \{\
+      flex: 1;\
+      padding: 16px;\
+      border: 2px solid #e8e8e8;\
+      border-radius: 12px;\
+      background: #fff;\
+      font-size: 1rem;\
+      font-weight: 600;\
+      cursor: pointer;\
+      transition: all 0.2s;\
+      color: #1a1a2e;\
+    \}\
+    .yn-btn:hover \{ border-color: #e94560; background: #fff5f7; \}\
+    .yn-btn.selected \{ border-color: #e94560; background: #fff0f3; color: #e94560; \}\
+\
+    /* Radio cards */\
+    .radio-group \{ display: flex; flex-direction: column; gap: 10px; margin-bottom: 24px; \}\
+    .radio-card \{\
+      display: flex;\
+      align-items: center;\
+      gap: 12px;\
+      padding: 13px 16px;\
+      border: 2px solid #e8e8e8;\
+      border-radius: 10px;\
+      cursor: pointer;\
+      transition: all 0.2s;\
+    \}\
+    .radio-card:hover \{ border-color: #e94560; background: #fff5f7; \}\
+    .radio-card.selected \{ border-color: #e94560; background: #fff0f3; \}\
+    .radio-card input[type="radio"] \{ display: none; \}\
+    .radio-dot \{\
+      width: 18px; height: 18px; min-width: 18px;\
+      border: 2px solid #ccc;\
+      border-radius: 50%;\
+      display: flex; align-items: center; justify-content: center;\
+      transition: all 0.2s;\
+    \}\
+    .radio-card.selected .radio-dot \{ border-color: #e94560; \}\
+    .radio-inner \{\
+      width: 8px; height: 8px;\
+      background: #e94560;\
+      border-radius: 50%;\
+      display: none;\
+    \}\
+    .radio-card.selected .radio-inner \{ display: block; \}\
+    .radio-card span \{ font-size: 0.93rem; color: #1a1a2e; font-weight: 500; \}\
+\
+    /* Buttons */\
+    .btn \{\
+      width: 100%;\
+      padding: 14px;\
+      background: linear-gradient(135deg, #e94560, #c73652);\
+      color: #fff;\
+      border: none;\
+      border-radius: 12px;\
+      font-size: 1rem;\
+      font-weight: 700;\
+      cursor: pointer;\
+      transition: transform 0.15s, box-shadow 0.15s, opacity 0.2s;\
+      margin-top: 8px;\
+      letter-spacing: 0.3px;\
+    \}\
+    .btn:hover \{ transform: translateY(-1px); box-shadow: 0 6px 20px rgba(233,69,96,0.35); \}\
+    .btn:active \{ transform: translateY(0); \}\
+    .btn:disabled \{ opacity: 0.55; cursor: not-allowed; transform: none; box-shadow: none; \}\
+\
+    .btn-secondary \{\
+      background: transparent;\
+      color: #888;\
+      border: 1.5px solid #ddd;\
+      margin-top: 10px;\
+    \}\
+    .btn-secondary:hover \{ background: #f7f7f7; box-shadow: none; transform: none; color: #555; \}\
+\
+    .error-msg \{\
+      color: #e94560;\
+      font-size: 0.82rem;\
+      margin-top: 6px;\
+      display: none;\
+    \}\
+    .error-msg.visible \{ display: block; \}\
+\
+    /* Thank you page */\
+    .thank-you-emoji \{ font-size: 3.5rem; text-align: center; margin-bottom: 16px; \}\
+    .confetti \{ font-size: 1.5rem; text-align: center; letter-spacing: 8px; margin-bottom: 20px; \}\
+\
+    /* Loading spinner */\
+    .spinner \{\
+      display: inline-block;\
+      width: 18px; height: 18px;\
+      border: 2px solid rgba(255,255,255,0.4);\
+      border-top-color: #fff;\
+      border-radius: 50%;\
+      animation: spin 0.7s linear infinite;\
+      vertical-align: middle;\
+      margin-right: 8px;\
+    \}\
+    @keyframes spin \{ to \{ transform: rotate(360deg); \} \}\
+\
+    .small-note \{\
+      font-size: 0.78rem;\
+      color: #aaa;\
+      text-align: center;\
+      margin-top: 14px;\
+      line-height: 1.5;\
+    \}\
+\
+    @media (max-width: 480px) \{\
+      .card \{ padding: 28px 20px; \}\
+      h1 \{ font-size: 1.4rem; \}\
+    \}\
+  </style>\
+</head>\
+<body>\
+\
+<div class="card">\
+\
+  <!-- STEP 1: Interest Selection -->\
+  <div class="step active" id="step-1">\
+    <div class="progress-bar">\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot"></div>\
+      <div class="progress-dot"></div>\
+      <div class="progress-dot"></div>\
+    </div>\
+    <h1>Hey! \uc0\u55357 \u56395  Let's stay connected.</h1>\
+    <p class="subtitle">Tell me what you'd like to hear about \'97 pick as many as you'd like.</p>\
+\
+    <div class="checkbox-group">\
+      <label class="checkbox-card" id="card-events" onclick="toggleCheck('events', this)">\
+        <input type="checkbox" id="chk-events" />\
+        <div class="check-icon">\
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none">\
+            <path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\
+          </svg>\
+        </div>\
+        <div class="check-text">\
+          <strong>\uc0\u55357 \u56517  Weekly Event Updates</strong>\
+          <span>Be the first to know about local events &amp; happenings.</span>\
+        </div>\
+      </label>\
+\
+      <label class="checkbox-card" id="card-realestate" onclick="toggleCheck('realestate', this)">\
+        <input type="checkbox" id="chk-realestate" />\
+        <div class="check-icon">\
+          <svg width="12" height="10" viewBox="0 0 12 10" fill="none">\
+            <path d="M1 5L4.5 8.5L11 1.5" stroke="white" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>\
+          </svg>\
+        </div>\
+        <div class="check-text">\
+          <strong>\uc0\u55356 \u57313  Real Estate Content</strong>\
+          <span>Market insights, tips, and advice for buyers &amp; sellers.</span>\
+        </div>\
+      </label>\
+    </div>\
+\
+    <div class="error-msg" id="err-interest">Please select at least one option to continue.</div>\
+    <button class="btn" onclick="goFromStep1()">Continue \uc0\u8594 </button>\
+  </div>\
+\
+  <!-- STEP 2: Contact Info -->\
+  <div class="step" id="step-2">\
+    <div class="progress-bar">\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot"></div>\
+      <div class="progress-dot"></div>\
+    </div>\
+    <h1>Almost in! \uc0\u10024 </h1>\
+    <p class="subtitle">Just a few quick details so I can reach you.</p>\
+\
+    <label class="field-label">First &amp; Last Name</label>\
+    <input type="text" id="inp-name" placeholder="e.g. Jamie Smith" />\
+\
+    <label class="field-label">Email Address</label>\
+    <input type="email" id="inp-email" placeholder="you@email.com" />\
+\
+    <label class="field-label">Zip Code</label>\
+    <input type="text" id="inp-zip" placeholder="e.g. 90210" maxlength="10" />\
+\
+    <!-- Only shown for real estate path -->\
+    <div id="city-field" style="display:none;">\
+      <label class="field-label">City You Currently Live In</label>\
+      <input type="text" id="inp-city" placeholder="e.g. Los Angeles" />\
+    </div>\
+\
+    <div class="error-msg" id="err-contact">Please fill in all fields above.</div>\
+    <button class="btn" style="margin-top:20px;" onclick="goFromStep2()">Continue \uc0\u8594 </button>\
+    <button class="btn btn-secondary" onclick="goTo(1)">\uc0\u8592  Back</button>\
+  </div>\
+\
+  <!-- STEP 3: Buy/Sell Question (Real Estate path only) -->\
+  <div class="step" id="step-3">\
+    <div class="progress-bar">\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot"></div>\
+    </div>\
+    <h1>Quick question! \uc0\u55356 \u57312 </h1>\
+    <p class="subtitle">Are you looking to buy or sell a home in the near future?</p>\
+\
+    <div class="yn-group">\
+      <button class="yn-btn" id="btn-yes" onclick="selectYN('yes')">\uc0\u9989  Yes!</button>\
+      <button class="yn-btn" id="btn-no"  onclick="selectYN('no')">Not right now</button>\
+    </div>\
+\
+    <div class="error-msg" id="err-yn">Please choose an option to continue.</div>\
+    <button class="btn" onclick="goFromStep3()">Continue \uc0\u8594 </button>\
+    <button class="btn btn-secondary" onclick="goTo(2)">\uc0\u8592  Back</button>\
+  </div>\
+\
+  <!-- STEP 4: Move Details (Yes path) -->\
+  <div class="step" id="step-4">\
+    <div class="progress-bar">\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+      <div class="progress-dot active"></div>\
+    </div>\
+    <h1>Let's talk details! \uc0\u55357 \u56593 </h1>\
+    <p class="subtitle">Help me understand where you're headed so I can actually be useful.</p>\
+\
+    <label class="field-label">What city are you looking to move to?</label>\
+    <input type="text" id="inp-moveto" placeholder="e.g. Austin, TX" />\
+\
+    <label class="field-label" style="margin-top:20px;">Are you currently signed with a real estate agent?</label>\
+    <div class="radio-group" id="radio-agent">\
+      <label class="radio-card" onclick="selectRadio('agent', 'yes', this)">\
+        <input type="radio" name="agent" value="yes" />\
+        <div class="radio-dot"><div class="radio-inner"></div></div>\
+        <span>Yes, I already have an agent</span>\
+      </label>\
+      <label class="radio-card" onclick="selectRadio('agent', 'no', this)">\
+        <input type="radio" name="agent" value="no" />\
+        <div class="radio-dot"><div class="radio-inner"></div></div>\
+        <span>No, I'm not currently working with anyone</span>\
+      </label>\
+    </div>\
+\
+    <label class="field-label">Would you like to set up a quick chat to discuss your options?</label>\
+    <div class="radio-group" id="radio-chat">\
+      <label class="radio-card" onclick="selectRadio('chat', 'yes', this)">\
+        <input type="radio" name="chat" value="yes" />\
+        <div class="radio-dot"><div class="radio-inner"></div></div>\
+        <span>Yes, I'd love to connect!</span>\
+      </label>\
+      <label class="radio-card" onclick="selectRadio('chat', 'no', this)">\
+        <input type="radio" name="chat" value="no" />\
+        <div class="radio-dot"><div class="radio-inner"></div></div>\
+        <span>Not right now, maybe later</span>\
+      </label>\
+    </div>\
+\
+    <div class="error-msg" id="err-step4">Please fill in all fields above.</div>\
+    <button class="btn" onclick="submitForm()">Submit \uc0\u8594 </button>\
+    <button class="btn btn-secondary" onclick="goTo(3)">\uc0\u8592  Back</button>\
+  </div>\
+\
+  <!-- THANK YOU: Events only (or Events + No to buy/sell) -->\
+  <div class="step" id="step-thanks-simple">\
+    <div class="thank-you-emoji">\uc0\u55356 \u57225 </div>\
+    <h1 style="text-align:center;">You're on the list!</h1>\
+    <p class="subtitle" style="text-align:center; margin-top:10px;">\
+      Get ready for good things in your inbox. Events, updates, and all the good stuff \'97 coming your way.\
+      <br/><br/>\
+      Don't ghost me when I slide in. \uc0\u55357 \u56847 \
+    </p>\
+    <p class="small-note">You can unsubscribe anytime. No hard feelings.<br/>(Well, maybe a little.)</p>\
+  </div>\
+\
+  <!-- THANK YOU: Real estate, No to buy/sell -->\
+  <div class="step" id="step-thanks-no">\
+    <div class="thank-you-emoji">\uc0\u55357 \u56844 </div>\
+    <h1 style="text-align:center;">No rush \'97 I got you.</h1>\
+    <p class="subtitle" style="text-align:center; margin-top:10px;">\
+      No buying or selling right now? Totally fine.\
+      <br/><br/>\
+      I'll keep showing up in your inbox with the good stuff until you're ready \'97 and when that day comes, you'll already know who to call. \uc0\u55357 \u56841 \
+    </p>\
+    <p class="small-note">You can unsubscribe anytime. I'll survive. Probably.</p>\
+  </div>\
+\
+  <!-- THANK YOU: Full real estate + Yes -->\
+  <div class="step" id="step-thanks-full">\
+    <div class="thank-you-emoji">\uc0\u55356 \u57313 </div>\
+    <h1 style="text-align:center;">You're officially in!</h1>\
+    <p class="subtitle" style="text-align:center; margin-top:10px;">\
+      I've got your info and I'm already excited to help.\
+      <br/><br/>\
+      I'll be reaching out soon \'97 keep an eye on your inbox. Big moves start with a conversation. \uc0\u55357 \u56593 \
+    </p>\
+    <p class="small-note">You can unsubscribe anytime. But why would you? \uc0\u55357 \u56836 </p>\
+  </div>\
+\
+</div><!-- /card -->\
+\
+<script>\
+  // \uc0\u9472 \u9472 \u9472  STATE \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \
+  const state = \{\
+    interests: \{ events: false, realestate: false \},\
+    name: '', email: '', zip: '', city: '',\
+    buyOrSell: null,           // 'yes' | 'no'\
+    moveTo: '',\
+    agentStatus: null,         // 'yes' | 'no'\
+    wantChat: null,            // 'yes' | 'no'\
+  \};\
+\
+  // \uc0\u9472 \u9472 \u9472  FORMSPREE ENDPOINT \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \
+  // 1. Go to https://formspree.io  \uc0\u8594   sign up free\
+  // 2. Create a new form  \uc0\u8594   copy the endpoint URL\
+  // 3. Replace the placeholder below with your actual endpoint\
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xgopylvn';\
+\
+  // \uc0\u9472 \u9472 \u9472  HELPERS \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \
+  let currentStep = 1;\
+\
+  function goTo(n) \{\
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));\
+    const el = document.getElementById('step-' + n);\
+    if (el) \{ el.classList.add('active'); currentStep = n; \}\
+  \}\
+\
+  function showThanks(id) \{\
+    document.querySelectorAll('.step').forEach(s => s.classList.remove('active'));\
+    document.getElementById(id).classList.add('active');\
+  \}\
+\
+  function toggleCheck(key, el) \{\
+    state.interests[key] = !state.interests[key];\
+    el.classList.toggle('selected', state.interests[key]);\
+    document.getElementById('err-interest').classList.remove('visible');\
+  \}\
+\
+  function selectYN(val) \{\
+    state.buyOrSell = val;\
+    document.getElementById('btn-yes').classList.toggle('selected', val === 'yes');\
+    document.getElementById('btn-no').classList.toggle('selected', val === 'no');\
+    document.getElementById('err-yn').classList.remove('visible');\
+  \}\
+\
+  const radioValues = \{\};\
+  function selectRadio(group, val, el) \{\
+    radioValues[group] = val;\
+    el.closest('.radio-group').querySelectorAll('.radio-card').forEach(c => c.classList.remove('selected'));\
+    el.classList.add('selected');\
+  \}\
+\
+  // \uc0\u9472 \u9472 \u9472  NAVIGATION \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \
+  function goFromStep1() \{\
+    if (!state.interests.events && !state.interests.realestate) \{\
+      document.getElementById('err-interest').classList.add('visible');\
+      return;\
+    \}\
+    // Show city field only for real estate path\
+    document.getElementById('city-field').style.display =\
+      state.interests.realestate ? 'block' : 'none';\
+    goTo(2);\
+  \}\
+\
+  function goFromStep2() \{\
+    const name  = document.getElementById('inp-name').value.trim();\
+    const email = document.getElementById('inp-email').value.trim();\
+    const zip   = document.getElementById('inp-zip').value.trim();\
+    const city  = document.getElementById('inp-city').value.trim();\
+\
+    const needCity = state.interests.realestate;\
+    const emailOk  = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email);\
+\
+    if (!name || !email || !zip || (needCity && !city) || !emailOk) \{\
+      document.getElementById('err-contact').classList.add('visible');\
+      document.getElementById('err-contact').textContent =\
+        !emailOk && email ? 'Please enter a valid email address.' : 'Please fill in all fields above.';\
+      return;\
+    \}\
+\
+    state.name  = name;\
+    state.email = email;\
+    state.zip   = zip;\
+    state.city  = city;\
+    document.getElementById('err-contact').classList.remove('visible');\
+\
+    if (state.interests.realestate) \{\
+      goTo(3); // ask buy/sell\
+    \} else \{\
+      // Events only \uc0\u8594  submit and show thanks\
+      submitAndShow('step-thanks-simple');\
+    \}\
+  \}\
+\
+  function goFromStep3() \{\
+    if (!state.buyOrSell) \{\
+      document.getElementById('err-yn').classList.add('visible');\
+      return;\
+    \}\
+    if (state.buyOrSell === 'yes') \{\
+      goTo(4);\
+    \} else \{\
+      submitAndShow('step-thanks-no');\
+    \}\
+  \}\
+\
+  function submitForm() \{\
+    const moveTo = document.getElementById('inp-moveto').value.trim();\
+    if (!moveTo || !radioValues['agent'] || !radioValues['chat']) \{\
+      document.getElementById('err-step4').classList.add('visible');\
+      return;\
+    \}\
+    state.moveTo      = moveTo;\
+    state.agentStatus = radioValues['agent'];\
+    state.wantChat    = radioValues['chat'];\
+    document.getElementById('err-step4').classList.remove('visible');\
+    submitAndShow('step-thanks-full');\
+  \}\
+\
+  // \uc0\u9472 \u9472 \u9472  FORM SUBMISSION \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \u9472 \
+  async function submitAndShow(thanksId) \{\
+    const payload = \{\
+      interests:   Object.entries(state.interests).filter(([,v])=>v).map(([k])=>k).join(', ') || 'none',\
+      name:        state.name,\
+      email:       state.email,\
+      zip:         state.zip,\
+      city:        state.city || 'N/A',\
+      buyOrSell:   state.buyOrSell || 'N/A',\
+      moveTo:      state.moveTo || 'N/A',\
+      agentStatus: state.agentStatus || 'N/A',\
+      wantChat:    state.wantChat || 'N/A',\
+      _subject:    '\uc0\u55356 \u57225  New Signup: ' + state.name,\
+    \};\
+\
+    try \{\
+      await fetch(FORMSPREE_ENDPOINT, \{\
+        method: 'POST',\
+        headers: \{ 'Content-Type': 'application/json', 'Accept': 'application/json' \},\
+        body: JSON.stringify(payload)\
+      \});\
+    \} catch(e) \{\
+      // Still show thanks even if submission fails (you can add error handling here)\
+      console.warn('Form submission error:', e);\
+    \}\
+\
+    showThanks(thanksId);\
+  \}\
+</script>\
+\
+</body>\
+</html>\
+}
